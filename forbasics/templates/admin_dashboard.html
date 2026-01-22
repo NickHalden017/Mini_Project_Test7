@@ -1,0 +1,39 @@
+{% extends "base.html" %} 
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+<div class="container mt-5">
+    <h2>Admin Dashboard</h2>
+    
+    <!-- Navigation -->
+    <div class="list-group mb-4">
+        <a href="{{ url_for('admin_dashboard') }}" class="list-group-item list-group-item-action active">Dashboard</a>
+        <a href="{{ url_for('admin_questions') }}" class="list-group-item list-group-item-action">Manage Questions</a>
+        <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">User Management</a>
+    </div>
+
+    <!-- Cards -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card bg-primary text-white">
+                <div class="card-header">Users</div>
+                <div class="card-body">
+                    <h5 class="card-title display-4">{{ users_count }}</h5>
+                    <p class="card-text">Total number of registered users.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-success text-white">
+                <div class="card-header">DB Question</div>
+                <div class="card-body">
+                    <h5 class="card-title display-4">{{ questions_count }}</h5>
+                    <p class="card-text">Total number of managed questions in the database.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

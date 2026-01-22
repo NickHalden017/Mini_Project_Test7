@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subjects</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #6366f1;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-btn:hover {
+      background: #6366f1;
+      color: white;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(99,102,241,0.4);
+    }
+    .back-btn i { font-size: 1.2rem; }
+    .container { position: relative; padding-top: 100px; }
+  </style>
+</head>
+<body>
+
+  <!-- BACK TO DASHBOARD BUTTON -->
+  <a href="{{ url_for('dashboard') }}" class="back-btn">
+    <i class="fas fa-arrow-left"></i>
+    Back to Dashboard
+  </a>
+
+  <div class="container">
+    <div class="card-grid">
+
+      <!-- Mixed Test -->
+      <a href="{{ url_for('quiz_ready', subject='all') }}" class="card">
+        <i class="fas fa-random icon"></i>
+        <h3>Mixed Test</h3>
+        <p>10 random questions from all subjects</p>
+      </a>
+
+      <!-- Mathematics -->
+      <a href="{{ url_for('quiz_ready', subject='math') }}" class="card">
+        <i class="fas fa-calculator icon"></i>
+        <h3>Mathematics</h3>
+        <p>Don’t fear it — explore it.</p>
+      </a>
+
+      <!-- Physics -->
+      <a href="{{ url_for('quiz_ready', subject='physics') }}" class="card">
+        <i class="fas fa-atom icon"></i>
+        <h3>Physics</h3>
+        <p>Understand the world around you</p>
+      </a>
+
+      <!-- English -->
+      <a href="{{ url_for('quiz_ready', subject='english') }}" class="card">
+        <i class="fas fa-language icon"></i>
+        <h3>English</h3>
+        <p>Learn English for yourself</p>
+      </a>
+
+      <!-- Uzbek -->
+      <a href="{{ url_for('quiz_ready', subject='uzbek') }}" class="card">
+        <i class="fas fa-book-open icon"></i>
+        <h3>Uzbek Language</h3>
+        <p>Discover the beauty of our mother tongue</p>
+      </a>
+
+      <!-- AI Test -->
+      <a href="{{ url_for('ai_quiz') }}" class="card">
+        <i class="fas fa-robot icon"></i>
+        <h3>AI Test Generator</h3>
+        <p>Create unlimited custom quizzes with AI</p>
+      </a>
+
+    </div>
+  </div>
+</body>
+</html>

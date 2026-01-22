@@ -1,0 +1,46 @@
+{% extends "base.html" %} 
+
+{% block title %}Questions Management{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+<div class="container mt-5">
+    <h2>Questions Management</h2>
+    <a href="{{ url_for('admin_add_question') }}" class="btn btn-success mb-3 ">Add new question</a>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Question Text</th>
+                    <th>Correct answer</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in questions %}
+                <tr>
+                    <td>{{ q.id }}</td>
+                    <td>{{ q.subject | upper }}</td>
+                    <td title="{{ q.question_text }}">{{ q.question_text }}</td>
+                    <td>{{ q.correct_answer }}</td>
+                    <td>
+                        <a href="{{ url_for('admin_edit_question', question_id=q.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <form method="POST" action="{{ url_for('admin_delete_question', question_id=q.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete the question?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No managed questions found in the database.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

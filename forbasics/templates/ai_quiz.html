@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --gray-200: #e2e8f0;
+            --gray-800: #1e293b;
+            --radius: 16px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px; left: 24px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.3); transform: translateX(-4px); }
+        .header {
+            background: linear-gradient(120deg, #a78bfa 0%, #c084fc 50%, #e879f9 100%);
+            padding: 70px 40px;
+            text-align: center;
+            color: white;
+        }
+        .header h1 {
+            font-size: 3.2rem; margin: 0 0 12px;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #ddd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p { font-size: 1.25rem; opacity: 0.95; margin: 0; }
+        .form-container { padding: 50px; }
+        h2 { text-align: center; color: var(--gray-800); margin: 0 0 32px; font-size: 2rem; font-weight: 600; }
+        label { display: block; margin-bottom: 12px; font-weight: 600; color: var(--gray-800); font-size: 1.1rem; }
+        textarea {
+            width: 100%; padding: 18px 20px; border: 2px solid var(--gray-200);
+            border-radius: 12px; font-family: inherit; font-size: 1.05rem;
+            min-height: 140px; resize: vertical; transition: 0.3s;
+        }
+        textarea:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+        }
+        .radio-group { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 10px; }
+        .radio-item { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; cursor: pointer; }
+        .radio-item input[type="radio"] { width: 22px; height: 22px; accent-color: var(--primary); }
+        .submit-btn {
+            width: 100%; padding: 18px; margin-top: 32px;
+            background: var(--primary); color: white; border: none;
+            border-radius: 12px; font-size: 1.2rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(99,102,241,0.35);
+        }
+        .submit-btn:hover {
+            BACKGROUND: var(--primary-dark); transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(99,102,241,0.45);
+        }
+        @media (max-width: 640px) {
+            .header h1 { font-size: 2.5rem; }
+            .header, .form-container { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="{{ url_for('subjects') }}" class="back-btn">Back</a>
+
+    <div class="header">
+        <h1>AI Quiz Generator</h1>
+        <p>Create instant quizzes powered by advanced AI</p>
+    </div>
+
+    <div class="form-container">
+        <h2>Create New Quiz</h2>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="prompt">Quiz Topic / Prompt</label>
+                <textarea name="prompt" id="prompt" placeholder="Example: Generate 10 beginner-level multiple-choice questions about Python basics (variables, data types, conditionals, loops)" required>{{ request.form.get('prompt', '') }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Question Type:</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="type" value="mcq" checked>
+                        <span>Multiple Choice (A–D)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="type" value="text" {% if request.form.get('type') == 'text' %}checked{% endif %}>
+                        <span>Open-ended (Text answer)</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Generate Quiz</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

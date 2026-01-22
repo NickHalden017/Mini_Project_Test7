@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - {{ quiz.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #6366f1; --correct: #10b981; --wrong: #ef4444; --gray: #e2e8f0; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin:0; padding:2rem 1rem; color:#333; }
+        .container { max-width: 900px; margin:0 auto; background:white; border-radius:16px; box-shadow:0 25px 50px rgba(0,0,0,0.25); overflow:hidden; }
+        .header { background: linear-gradient(120deg, #a78bfa, #e879f9); color:white; padding:40px; text-align:center; }
+        .header h1 { margin:0; font-size:2.5rem; }
+        .content { padding:40px; }
+        .question { margin-bottom:40px; background:#f8fafc; padding:25px; border-radius:12px; border-left:5px solid var(--primary); }
+        .qnum { display:inline-block; background:var(--primary); color:white; width:40px; height:40px; line-height:40px; text-align:center; border-radius:50%; font-weight:600; margin-right:15px; }
+        .options { margin-top:15px; display:grid; gap:12px; }
+        .option label { display:flex; align-items:center; padding:14px 18px; background:white; border:2px solid var(--gray); border-radius:10px; cursor:pointer; transition:0.3s; font-size:1.05rem; }
+        .option label:hover { border-color:var(--primary); background:#f0f4ff; }
+        .option input[type="radio"] { margin-right:12px; width:20px; height:20px; accent-color:var(--primary); }
+        .submit-btn { display:block; width:100%; padding:18px; background:var(--primary); color:white; border:none; border-radius:12px; font-size:1.2rem; font-weight:600; cursor:pointer; margin-top:30px; }
+        .submit-btn:hover { background:#4f46e5; transform:translateY(-3px); }
+        .result { margin-top:30px; padding:25px; border-radius:12px; font-size:1.3rem; text-align:center; font-weight:600; }
+        .correct { background:#d4edda; color:#155724; border:2px solid #28a745; }
+        .wrong { background:#f8d7da; color:#721c24; border:2px solid #dc3545; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>{{ quiz.title }}</h1>
+        <p>{{ quiz.questions|length }} questions • Good luck!</p>
+    </div>
+
+    <div class="content">
+        <form method="POST" action="{{ url_for('check_quiz') }}">
+            <input type="hidden" name="quiz_id" value="{{ quiz_id }}">
+
+            {% for i, q in enumerate(quiz.questions, 1) %}
+            <div class="question">
+                <div style="display:flex; align-items:center; margin-bottom:15px;">
+                    <span class="qnum">{{ i }}</span>
+                    <strong style="font-size:1.2rem;">{{ q.question }}</strong>
+                </div>
+
+                <div class="options">
+                    {% for opt in q.options %}
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q{{ i }}" value="{{ opt }}" required>
+                            {{ opt }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">Submit Answers →</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

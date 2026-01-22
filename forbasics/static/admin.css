@@ -1,0 +1,290 @@
+/* =========================
+   admin.css - To'liq Yangilangan Admin Panel CSS
+   ========================= */
+
+/* ====== Body va Umumiy ====== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #958ece, #e9f5ff);
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    padding: 15px;
+    margin: 0 auto;
+}
+
+/* ====== Navbar ====== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    margin: 20px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    flex-wrap: wrap; /* user card chiqib ketmasligi uchun */
+    gap: 10px;
+}
+
+.navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #6c5ce7;
+    text-decoration: none;
+}
+
+.navbar-user-count-card {
+    background-color: #6c5ce7;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    min-width: 120px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Toggle Mode Button */
+.toggle-mode-btn {
+    background-color: #0984e3;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    min-width: 100px;
+    text-align: center;
+}
+
+.toggle-mode-btn:hover {
+    background-color: #74b9ff;
+}
+
+/* ====== Page Title ====== */
+h2 {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+/* ====== List-group Navigatsiya ====== */
+.list-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.list-group-item {
+    padding: 10px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    color: #6c5ce7;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.list-group-item.active {
+    background-color: #6c5ce7;
+    color: #fff;
+}
+
+.list-group-item:hover {
+    background-color: #a29bfe;
+    color: #fff;
+}
+
+/* ====== Cards (Dashboard) ====== */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #6c5ce7; /* barcha cardlar bir xil rang */
+    color: #fff;
+    text-align: center;
+    word-wrap: break-word;
+}
+
+.card-header {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.card-title.display-4 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff; /* raqamlar ko‘rinadigan */
+    margin-bottom: 5px;
+}
+
+.card-text {
+    color: #f1f3f6; /* card matni ko‘rinadigan */
+}
+
+/* ====== Tables ====== */
+.table-responsive {
+    overflow-x: auto;
+     margin-top: 20px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.table th {
+    background-color: #dfe6e9;
+    font-weight: 700;
+    color: #2d3436;
+    text-align: center;
+    padding: 12px;
+}
+
+.table td {
+    text-align: center;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Table row hover */
+.table tbody tr:hover {
+    background-color: #f1f3f6;
+    transition: 0.3s;
+}
+
+/* Table ichidagi buttonlar */
+.table td .btn {
+    display: inline-block;
+    margin: 2px 2px;
+    vertical-align: middle;
+    position: relative;
+    z-index: 1;
+}
+
+/* Badges */
+.badge {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.bg-danger { background-color: #e74c3c; color: #fff; }
+.bg-primary { background-color: #6c5ce7; color: #fff; }
+
+/* ====== Form Inputs & Selects ====== */
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 3px rgba(108,92,231,0.2);
+}
+
+textarea.form-control {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* ====== Buttons ====== */
+.btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    margin-top: 5px;
+    margin-right: 5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #00b894;
+    color: #fff;
+}
+
+.btn-success:hover { background-color: #019875; }
+
+.btn-warning {
+    background-color: #fdcb6e;
+    color: #2d3436;
+}
+
+.btn-warning:hover { background-color: #e1b12c; }
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.btn-danger:hover { background-color: #c0392b; }
+
+.btn-info {
+    background-color: #0984e3;
+    color: #fff;
+}
+
+.btn-info:hover { background-color: #74b9ff; }
+
+.btn-secondary {
+    background-color: #636e72;
+    color: #fff;
+}
+
+.btn-secondary:hover { background-color: #2d3436; }
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+    .list-group {
+        flex-direction: column;
+    }
+    .card-title.display-4 {
+        font-size: 2rem;
+    }
+    .table th, .table td {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .navbar-user-count-card {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+    .toggle-mode-btn {
+        width: 100%;
+    }
+    .table td .btn {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+}

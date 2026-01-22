@@ -1,0 +1,48 @@
+{% extends "base.html" %} 
+
+{% block title %}Edit Question{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+<div class="container mt-5">
+    <h2>Edit Question (ID: {{ question.id }})</h2>
+    <hr>
+    <form method="POST" action="{{ url_for('admin_edit_question', question_id=question.id) }}">
+        
+        <div class="form-group mb-3">
+            <label for="subject">Fan:</label>
+            <select class="form-control" id="subject" name="subject" required>
+                {% for sub in subjects %}
+                    <option value="{{ sub }}" {% if sub == question.subject %}selected{% endif %}>{{ sub | title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="question_text">Question Text:</label>
+            <textarea class="form-control" id="question_text" name="question_text" rows="3" required>{{ question.question_text }}</textarea>
+        </div>
+        
+        <label>Answer Options:</label>
+        <div class="form-group mb-3">
+            <input type="text" class="form-control mb-2" name="option_a" value="{{ question.option_a }}" placeholder="A variant" required>
+            <input type="text" class="form-control mb-2" name="option_b" value="{{ question.option_b }}" placeholder="B variant" required>
+            <input type="text" class="form-control mb-2" name="option_c" value="{{ question.option_c }}" placeholder="C variant" required>
+            <input type="text" class="form-control mb-2" name="option_d" value="{{ question.option_d }}" placeholder="D variant" required>
+        </div>
+        
+        <div class="form-group mb-4">
+            <label for="correct_answer">Correct Answer (A, B, C yoki D):</label>
+            <select class="form-control" id="correct_answer" name="correct_answer" required>
+                <option value="A" {% if question.correct_answer == 'A' %}selected{% endif %}>A</option>
+                <option value="B" {% if question.correct_answer == 'B' %}selected{% endif %}>B</option>
+                <option value="C" {% if question.correct_answer == 'C' %}selected{% endif %}>C</option>
+                <option value="D" {% if question.correct_answer == 'D' %}selected{% endif %}>D</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="{{ url_for('admin_questions') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

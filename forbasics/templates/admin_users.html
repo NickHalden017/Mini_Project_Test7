@@ -1,0 +1,52 @@
+{% extends "base.html" %} 
+
+{% block title %}Users Management{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+<div class="container mt-5">
+    <h2>Users Management</h2>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td><span class="badge {% if u.role == 'admin' %}bg-danger{% else %}bg-primary{% endif %}">{{ u.role | upper }}</span></td>
+                    <td>
+                        {% if u.id != session['user_id'] %}
+                            <form method="POST" action="{{ url_for('admin_set_role', user_id=u.id) }}" style="display:inline;">
+                                <select name="role" class="form-control form-select-sm d-inline w-auto me-2">
+                                    <option value="user" {% if u.role == 'user' %}selected{% endif %}>User</option>
+                                    <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>
+                                </select>
+                                <button type="submit" class="btn btn-info btn-sm">Chande</button>
+                            </form>
+                        {% else %}
+                            <span class="text-muted">You cannot edit yourself.</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Users not found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
